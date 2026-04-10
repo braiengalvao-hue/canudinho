@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Saga do Copinho</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-wrapper">
+      <canvas id="gameCanvas" width="800" height="600"></canvas>
+      <div class="film-overlay"></div>
+      <div class="vignette"></div>
+
+      <div id="ui-layer" class="hidden">
+        <div class="top-ui">
+          <div class="hp-container" id="player-hp">HP: 3</div>
+          <div id="boss-ui" style="display: none">
+            <div
+              style="text-align: right; margin-bottom: 5px"
+              id="boss-name-ui"
+            >
+              CHEFÃO
+            </div>
+            <div class="boss-hp-bar">
+              <div class="boss-hp-fill" id="boss-hp-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div id="interact-prompt" class="hidden">
+          Aperte [Pular] para Enfrentar!
+        </div>
+      </div>
+
+      <div id="start-screen" class="screen">
+        <h1 class="game-title">A Saga do Copinho</h1>
+        <p>Prepare-se para o combate!</p>
+        <button onclick="startStory()">Jogar</button>
+        <button onclick="openSettings()">Configurações</button>
+      </div>
+
+      <div id="story-screen" class="screen hidden">
+        <h2>O Acordo</h2>
+        <p
+          id="story-text"
+          style="
+            max-width: 600px;
+            text-align: center;
+            margin: 20px auto;
+            line-height: 1.6;
+          "
+        >
+          O Copinho fez um péssimo acordo com o Diabo... <br /><br />
+          Agora ele precisa viajar pelas ilhas e coletar os contratos da
+          <b>Batata Marrom</b> e da <b>Cenoura</b> antes de enfrentar o próprio
+          cramulhão!<br /><br />
+          <i
+            >Use as SETAS para andar no mapa e ENTER para entrar nas batalhas.
+            Na batalha, use SETAS para mover, ESPAÇO para pular e X para atacar
+            com o machado.</i
+          >
+        </p>
+        <button onclick="enterOverworld()">Entrar no Mapa</button>
+      </div>
+
+      <div id="settings-screen" class="screen hidden">
+        <h2>Controles</h2>
+        <p>Mover: Setas do Teclado ou W A S D</p>
+        <p>Pular: Espaço</p>
+        <p>Atacar (Machado): Tecla X</p>
+        <button onclick="closeSettings()">Voltar</button>
+      </div>
+
+      <div id="end-screen" class="screen hidden">
+        <h1 id="end-title">FIM DE JOGO</h1>
+        <p id="end-desc">Você perdeu sua alma!</p>
+        <button onclick="restartGame()">Voltar ao Menu</button>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="particles.js"></script>
+    <script src="boss.js"></script>
+    <script src="player.js"></script>
+    <script src="overworld.js"></script>
+    <script src="engine.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
